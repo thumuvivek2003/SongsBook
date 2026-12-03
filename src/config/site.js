@@ -1,4 +1,4 @@
-/** App-wide copy and contact details. Fill in `contact` to receive song suggestions directly. */
+/** App-wide copy and contact details. Song suggestions are sent to `contact`. */
 export const SITE = Object.freeze({
   name: 'Christmas Songbook',
   tagline: 'Telugu Christmas Songs',
@@ -7,7 +7,7 @@ export const SITE = Object.freeze({
   copyrightYear: 2026,
   contact: Object.freeze({
     /** International format without "+" or spaces, e.g. "919876543210". Empty = sender picks the chat. */
-    whatsappNumber: '',
-    email: '',
+    whatsappNumber: '917032988615',
+    email: 'vivek10t0@gmail.com',
   }),
 });

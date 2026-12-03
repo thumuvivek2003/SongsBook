@@ -1,0 +1,430 @@
+/* ---------- Font picker & stepper (shared controls) ---------- */
+.font-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.font-picker svg {
+  position: absolute;
+  left: 14px;
+  font-size: 1.1rem;
+  color: var(--gold-300);
+  pointer-events: none;
+}
+
+.font-picker select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 0 34px 0 40px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: var(--radius-pill);
+  background: rgb(10 17 48 / 0.72);
+  font-size: 1rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.font-picker select:focus-visible {
+  outline: 3px solid var(--gold-300);
+  outline-offset: 2px;
+}
+
+.font-picker option {
+  background: var(--night-900);
+  color: var(--text);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.stepper__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 38px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.08);
+  font-size: 1.1rem;
+}
+
+.stepper__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stepper__value {
+  min-width: 4.6em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* ---------- Builder layout ---------- */
+.songbook__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.songbook__settings {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.songbook__card {
+  display: grid;
+  gap: 14px;
+  padding: 18px 16px;
+}
+
+.songbook__card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.songbook__step {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+  color: var(--night-950);
+  font-size: 0.95rem;
+}
+
+.setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.setting__label {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.setting .segmented__btn {
+  min-width: 46px;
+  justify-content: center;
+  padding: 0 14px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+.check input,
+.song-picker__item input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--gold-400);
+}
+
+/* ---------- Song checklist ---------- */
+.song-picker {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.song-picker__presets {
+  margin-inline: 0;
+  padding-inline: 0;
+  max-width: 100%;
+}
+
+.song-picker__list {
+  max-height: 290px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgb(5 9 25 / 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.song-picker__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.song-picker__list li + li {
+  border-top: 1px solid rgb(246 196 83 / 0.12);
+}
+
+.song-picker__item.is-selected {
+  background: rgb(246 196 83 / 0.1);
+}
+
+.song-picker__num {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-300);
+}
+
+.song-picker__title {
+  min-width: 0;
+  flex: 1;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.song-picker__tag {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Output: summary bar + preview ---------- */
+.songbook__output {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+
+.songbook__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 16px;
+}
+
+.songbook__summary {
+  line-height: 1.4;
+}
+
+.songbook__hint {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sheet-preview {
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 0 30px rgb(246 196 83 / 0.22),
+    0 18px 44px rgb(0 0 0 / 0.55);
+}
+
+.sheet-preview__paper {
+  transform-origin: 0 0;
+  background: #fff;
+}
+
+@media (min-width: 1024px) {
+  .songbook__layout {
+    grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .songbook__output {
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+    max-height: calc(100dvh - var(--header-h) - 40px);
+    overflow-y: auto;
+    padding: 2px;
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------- The sheet itself (screen preview and print share these rules) ---------- */
+.sheet {
+  --sheet-size: 9pt;
+  --sheet-leading: 1.42;
+  --sheet-gap: 0.55em;
+  background: #fff;
+  color: #000;
+  font-family: var(--sheet-font, var(--font-telugu));
+  font-size: var(--sheet-size);
+  line-height: var(--sheet-leading);
+  text-align: left;
+  -webkit-font-smoothing: auto;
+}
+
+.sheet--comfortable {
+  --sheet-leading: 1.62;
+  --sheet-gap: 0.9em;
+}
+
+.sheet--tight {
+  --sheet-leading: 1.36;
+  --sheet-gap: 0.35em;
+}
+
+.sheet__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 0.7em;
+  padding-bottom: 0.25em;
+  border-bottom: 1.5pt solid #000;
+  font-family: var(--font-ui);
+  line-height: 1.2;
+}
+
+.sheet__heading h1 {
+  font-size: 1.5em;
+  font-weight: 800;
+}
+
+.sheet__heading p {
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.sheet__songs {
+  column-count: var(--sheet-columns, 2);
+  column-gap: 1.6em;
+  column-rule: 0.5pt solid #999;
+}
+
+.sheet-song {
+  margin-bottom: calc(var(--sheet-gap) * 1.6);
+}
+
+.sheet-song__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: calc(var(--sheet-gap) * 0.6);
+  font-family: var(--font-ui);
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.2;
+  break-after: avoid;
+}
+
+/* Big number, small text: find the song at a glance. */
+.sheet-song__num {
+  flex: none;
+  min-width: 1.5em;
+  padding: 0 0.2em;
+  border: 1pt solid #000;
+  border-radius: 0.25em;
+  font-size: 1.5em;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-song__stanza {
+  margin-bottom: var(--sheet-gap);
+  break-inside: avoid;
+}
+
+.sheet-song__stanza:last-child {
+  margin-bottom: 0;
+}
+
+.sheet-song__stanza--refrain {
+  font-weight: 600;
+}
+
+.sheet-song__label {
+  font-weight: 800;
+}
+
+.sheet-song__line {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* A verse label sits on the first line instead of taking a line of its own. */
+.sheet-song__label + .sheet-song__line {
+  display: inline;
+}
+
+/* Tightest: lines run on, separated by a slash, like a hymn-sheet. */
+.sheet--tight .sheet-song__line {
+  display: inline;
+}
+
+.sheet--tight .sheet-song__line:not(:last-of-type)::after {
+  content: ' / ';
+  color: #555;
+}
+
+/* ---------- Print: only the sheet, on plain white ---------- */
+@media print {
+  html {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .backdrop,
+  .header,
+  .bottom-nav,
+  .player,
+  .skip-link,
+  .footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .shell,
+  .page,
+  .songbook__output {
+    display: block;
+    position: static;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .sheet-preview {
+    height: auto !important;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Page size and margins come from the @page rule the builder injects. */
+  .sheet-preview__paper {
+    width: auto !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,219 @@
+/* ---------- Shell ---------- */
+.shell {
+  position: relative;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom) + 24px);
+}
+
+/* The song page has its own app bar with a back button, so the bottom bar steps aside for lyrics. */
+.shell--song {
+  --bottomnav-h: 0px;
+}
+
+/* Leave room so the floating mini player never covers the last rows. */
+.shell--mini-player {
+  padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom) + 120px);
+}
+
+.shell__main {
+  position: relative;
+  z-index: 1;
+}
+
+.page {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: 16px var(--page-gutter) 0;
+}
+
+.page--narrow {
+  width: min(100%, 720px);
+}
+
+.page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 12px 0 20px;
+}
+
+.page__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  line-height: 1.15;
+  color: var(--gold-300);
+  text-shadow: 0 0 24px rgb(246 196 83 / 0.35);
+}
+
+.page__subtitle {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+.panel {
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow: var(--glow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------- Backdrop ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--night-950);
+}
+
+.backdrop__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Keep the star and the stable in frame when a phone crops the landscape scene. */
+  object-position: 76% 50%;
+}
+
+.backdrop__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(5 9 25 / 0.5) 0%, rgb(5 9 25 / 0.38) 28%, rgb(5 9 25 / 0.74) 100%);
+}
+
+.backdrop__snow {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop__flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.8);
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -5vh, 0);
+  }
+  to {
+    transform: translate3d(28px, 108vh, 0);
+  }
+}
+
+/* ---------- Desktop header ---------- */
+.header {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--header-h);
+    padding: 0 var(--page-gutter);
+    background: var(--glass-strong);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .header__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header__star {
+    font-size: 1.7rem;
+    color: var(--gold-400);
+    filter: drop-shadow(0 0 10px rgb(246 196 83 / 0.8));
+  }
+
+  .header__name {
+    display: block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.55rem;
+    line-height: 1.1;
+    color: var(--gold-300);
+  }
+
+  .header__tagline {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .header__nav {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+/* ---------- Mobile bottom navigation ---------- */
+.bottom-nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: calc(var(--bottomnav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--glass-strong);
+  border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -8px 30px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.shell--song .bottom-nav {
+  display: none;
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.2s var(--ease);
+}
+
+.bottom-nav__item svg {
+  font-size: 1.45rem;
+}
+
+.bottom-nav__item.is-active {
+  color: var(--gold-300);
+}
+
+.bottom-nav__item.is-active svg {
+  filter: drop-shadow(0 0 8px rgb(246 196 83 / 0.8));
+}
+
+@media (min-width: 1024px) {
+  .bottom-nav {
+    display: none;
+  }
+}

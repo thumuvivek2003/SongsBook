@@ -1,0 +1,399 @@
+/* ---------- Pills (labelled actions, chips, nav) ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.pill:active {
+  transform: scale(0.96);
+}
+
+.pill svg {
+  font-size: 1.15em;
+}
+
+.pill--ghost {
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--text);
+}
+
+.pill--ghost:hover {
+  border-color: var(--line-strong);
+  background: var(--glass-hover);
+}
+
+.pill--red {
+  border-color: rgb(255 140 140 / 0.55);
+  background: linear-gradient(180deg, var(--red-400), var(--red-700));
+  color: #fff;
+  box-shadow: 0 0 18px rgb(217 31 45 / 0.45);
+}
+
+.pill--red:hover {
+  box-shadow: 0 0 26px rgb(240 67 79 / 0.7);
+}
+
+.pill--gold {
+  border-color: var(--gold-300);
+  background: linear-gradient(180deg, rgb(246 196 83 / 0.3), rgb(227 167 47 / 0.14));
+  color: var(--gold-200);
+  box-shadow: 0 0 18px rgb(246 196 83 / 0.3);
+}
+
+/* ---------- Buttons (primary calls to action) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition:
+    box-shadow 0.2s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn svg {
+  font-size: 1.3em;
+}
+
+.btn--green {
+  border-color: rgb(140 235 180 / 0.5);
+  background: linear-gradient(180deg, var(--green-500), var(--green-700));
+  color: #fff;
+  box-shadow: 0 0 22px rgb(31 157 87 / 0.45);
+}
+
+.btn--gold {
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+  color: var(--night-950);
+  box-shadow: 0 0 22px rgb(246 196 83 / 0.4);
+}
+
+.btn--ghost {
+  border-color: rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--text);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn:hover:not(:disabled) {
+  box-shadow: 0 0 30px rgb(246 196 83 / 0.45);
+}
+
+/* ---------- Icon buttons ---------- */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font-size: 1.35rem;
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--glass-hover);
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+.icon-btn--gold {
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+  color: var(--night-950);
+  font-size: 1.05rem;
+  box-shadow: 0 0 16px rgb(246 196 83 / 0.5);
+}
+
+.icon-btn--gold:hover {
+  background: linear-gradient(180deg, var(--gold-200), var(--gold-400));
+}
+
+.favorite-btn.is-active {
+  color: var(--red-400);
+  filter: drop-shadow(0 0 8px rgb(240 67 79 / 0.7));
+}
+
+/* ---------- Song number badge ---------- */
+.num-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-200), var(--gold-500) 70%);
+  color: #3a2503;
+  font-weight: 800;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    inset 0 -2px 4px rgb(120 70 0 / 0.35),
+    0 0 14px rgb(246 196 83 / 0.4);
+}
+
+.num-badge--lg {
+  width: 56px;
+  height: 56px;
+  font-size: 1.4rem;
+}
+
+.equalizer {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 16px;
+}
+
+.equalizer i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--red-700);
+  transform-origin: bottom;
+  animation: equalize 0.9s ease-in-out infinite;
+}
+
+.equalizer i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.equalizer i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes equalize {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- Text size stepper ---------- */
+.text-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.text-size__label {
+  margin-right: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.text-size__btn {
+  min-width: 40px;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.08);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.text-size__btn--down {
+  font-size: 0.85rem;
+}
+
+.text-size__btn--up {
+  font-size: 1.15rem;
+}
+
+.text-size__btn:hover:not(:disabled) {
+  border-color: var(--gold-300);
+  color: var(--gold-200);
+}
+
+.text-size__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Segmented toggle ---------- */
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.segmented__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.segmented__btn.is-active {
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+  color: var(--night-950);
+  box-shadow: 0 0 16px rgb(246 196 83 / 0.45);
+}
+
+/* ---------- Search ---------- */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search__icon {
+  position: absolute;
+  left: 18px;
+  z-index: 1;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search__input {
+  width: 100%;
+  height: 54px;
+  padding: 0 52px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: var(--radius-pill);
+  background: rgb(10 17 48 / 0.72);
+  font-size: 1.05rem; /* ≥16px so iOS doesn't zoom on focus */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.search__input::placeholder {
+  color: var(--text-muted);
+}
+
+.search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search__input:focus {
+  outline: none;
+  border-color: var(--gold-300);
+  box-shadow: 0 0 0 3px rgb(246 196 83 / 0.25);
+}
+
+.search__clear {
+  position: absolute;
+  right: 6px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Empty state & star divider ---------- */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-state__icon {
+  font-size: 2.4rem;
+  color: var(--gold-400);
+  filter: drop-shadow(0 0 12px rgb(246 196 83 / 0.5));
+}
+
+.empty-state__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.empty-state__body {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  color: var(--text-muted);
+}
+
+.star-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0.9em auto;
+  width: min(100%, 260px);
+  color: var(--gold-500);
+  font-size: 1rem;
+}
+
+.star-divider::before,
+.star-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-500));
+}
+
+.star-divider::after {
+  transform: scaleX(-1);
+}

@@ -1,0 +1,131 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 20px 0 8px;
+  text-align: center;
+}
+
+/* Pine corners frame the logo on phones, where the backdrop's own corners are cropped away. */
+.hero__corner {
+  position: absolute;
+  top: -16px;
+  left: calc(var(--page-gutter) * -1);
+  width: min(42vw, 230px);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.5));
+}
+
+.hero__corner--right {
+  left: auto;
+  right: calc(var(--page-gutter) * -1);
+  transform: scaleX(-1);
+}
+
+.hero__heading {
+  position: relative;
+  line-height: 0;
+}
+
+.hero__logo {
+  width: min(58vw, 300px);
+  /* The artwork sits on a night-blue plate; feather its edges into the sky. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+.hero__tagline {
+  margin-top: -6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  line-height: 1.2;
+  color: var(--gold-300);
+  text-shadow:
+    0 0 22px rgb(246 196 83 / 0.5),
+    0 2px 6px rgb(0 0 0 / 0.6);
+}
+
+.hero__meta {
+  margin-top: 6px;
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
+}
+
+.hero__garland {
+  width: min(62vw, 300px);
+  margin-top: 4px;
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.5));
+}
+
+/* ---------- Toolbar ---------- */
+.home__toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 10px 0 16px;
+}
+
+.home__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.chips {
+  display: flex;
+  max-width: calc(100% + var(--page-gutter) * 2);
+  gap: 8px;
+  margin-inline: calc(var(--page-gutter) * -1);
+  padding-inline: var(--page-gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.home__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (min-width: 1024px) {
+  .hero__corner {
+    display: none; /* the backdrop already shows its pine corners at this size */
+  }
+
+  .hero {
+    padding-top: 8px;
+  }
+
+  .hero__logo {
+    width: 270px;
+  }
+
+  .hero__garland {
+    width: 300px;
+  }
+
+  .home__toolbar .search {
+    width: min(100%, 620px);
+    margin-inline: auto;
+  }
+
+  .chips {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}

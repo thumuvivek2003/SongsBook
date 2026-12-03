@@ -1,0 +1,400 @@
+/*
+ * The song page is laid out by the shell so the persistent player can slot in
+ * between the app bar and the lyrics without ever moving in the DOM.
+ * Phones: one column (app bar → video → lyrics). Desktop: sidebar + content grid.
+ */
+.shell__main--song {
+  display: flex;
+  flex-direction: column;
+}
+
+.song-sidebar {
+  display: none;
+}
+
+/* ---------- App bar ---------- */
+.song-appbar {
+  order: 1;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  height: calc(var(--appbar-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 6px 0;
+  background: var(--glass-strong);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.song-appbar__badge {
+  display: none;
+}
+
+.song-appbar__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.song-appbar__num {
+  color: var(--gold-300);
+}
+
+.song-appbar__actions {
+  display: flex;
+}
+
+/* ---------- Video slot placeholder ---------- */
+.video-poster {
+  order: 2;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.video-poster__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.video-poster:hover .video-poster__image {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.video-poster__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: auto;
+  padding-left: 5px; /* optically centre the triangle */
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--red-400), var(--red-700));
+  font-size: 1.7rem;
+  box-shadow:
+    0 0 0 6px rgb(255 255 255 / 0.2),
+    0 0 36px rgb(217 31 45 / 0.75);
+}
+
+.video-poster__hint {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px 16px 12px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  font-weight: 600;
+  text-align: center;
+}
+
+.video-poster--empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  aspect-ratio: auto;
+  padding: 22px 20px;
+  background: linear-gradient(160deg, var(--night-800), var(--night-950));
+  border-bottom: 1px solid var(--line);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.video-poster__logo {
+  font-size: 2.2rem;
+  color: var(--red-400);
+}
+
+/* ---------- Body ---------- */
+.song-body {
+  order: 3;
+  display: grid;
+  gap: 14px;
+  padding: 14px var(--page-gutter) 0;
+}
+
+.song-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.song-toolbar__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Lyrics ---------- */
+.lyrics {
+  --text-scale: 1;
+  padding: 22px 20px 26px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.9), transparent 60%),
+    linear-gradient(180deg, var(--cream-50), var(--cream-100));
+  color: var(--ink-900);
+  box-shadow:
+    inset 0 0 0 1px var(--cream-300),
+    0 0 0 1px var(--line-strong),
+    0 0 34px rgb(246 196 83 / 0.28),
+    0 16px 40px rgb(0 0 0 / 0.45);
+  font-family: var(--lyrics-font, var(--font-telugu));
+  font-size: calc(1.32rem * var(--text-scale));
+  font-weight: 500;
+  line-height: 1.85; /* Telugu vowel signs need generous leading */
+}
+
+.lyrics__label {
+  display: inline-block;
+  margin-bottom: 0.25em;
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--red-700);
+}
+
+.lyrics__section--pallavi .lyrics__label,
+.lyrics__section--anu-pallavi .lyrics__label {
+  padding: 0.1em 0.8em;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-400));
+  color: #4a2f04;
+}
+
+.lyrics__section--pallavi .lyrics__lines {
+  font-weight: 650;
+}
+
+.lyrics__line {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.lyrics__section--chorus .lyrics__label {
+  padding: 0.1em 0.8em;
+  border: 1px solid var(--red-700);
+  border-radius: var(--radius-pill);
+}
+
+.lyrics__note {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 1.4em;
+  column-span: all;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-600);
+}
+
+.lyrics__source {
+  width: fit-content;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lyrics--empty {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.lyrics--empty .empty-state__icon {
+  color: var(--gold-700);
+  filter: none;
+}
+
+.lyrics--empty .empty-state__body {
+  color: var(--ink-600);
+}
+
+/* ---------- Previous / next ---------- */
+.song-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.song-pager__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.song-pager__link:hover {
+  border-color: var(--line-strong);
+  background: var(--glass-strong);
+}
+
+.song-pager__link > span {
+  min-width: 0;
+  flex: 1;
+}
+
+.song-pager__link svg {
+  font-size: 1.5rem;
+  color: var(--gold-300);
+}
+
+.song-pager__link--next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.song-pager__hint {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.song-pager__title {
+  display: block;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Desktop: sidebar + content ---------- */
+@media (min-width: 1024px) {
+  .shell__main--song {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 16px 28px;
+    width: min(100%, 1480px);
+    margin-inline: auto;
+    padding: 24px var(--page-gutter) 0;
+  }
+
+  .song-sidebar {
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+    grid-column: 1;
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: calc(100dvh - var(--header-h) - 40px);
+    padding: 14px 10px 8px;
+  }
+
+  .song-sidebar .search__input {
+    height: 46px;
+  }
+
+  .song-sidebar__list {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .song-appbar {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    gap: 14px;
+    height: auto;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--glass);
+  }
+
+  .song-appbar__badge {
+    display: inline-grid;
+  }
+
+  .song-appbar__num {
+    display: none;
+  }
+
+  .song-appbar__title {
+    font-size: 1.7rem;
+  }
+
+  .video-poster {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    max-width: 920px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glow);
+  }
+
+  .video-poster--empty {
+    max-width: none;
+    border: 0;
+  }
+
+  .song-body {
+    grid-column: 2;
+    grid-row: 3;
+    padding: 0;
+  }
+
+  .lyrics {
+    padding: 30px 36px 34px;
+  }
+}
+
+/* Wide screens: verses flow into columns, like the printed sheet. */
+@media (min-width: 1280px) {
+  .lyrics:not(.lyrics--empty) {
+    column-width: 17em;
+    column-gap: 2.6em;
+    column-rule: 1px solid var(--cream-300);
+  }
+
+  .lyrics .star-divider {
+    display: none;
+  }
+
+  .lyrics__section {
+    break-inside: avoid;
+    margin-bottom: 1.1em;
+  }
+}

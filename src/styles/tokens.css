@@ -1,0 +1,64 @@
+/* Design tokens — every colour, radius and size in the app comes from here. */
+:root {
+  /* Night sky */
+  --night-950: #050919;
+  --night-900: #0a1130;
+  --night-800: #101a45;
+  --night-700: #1b2960;
+
+  /* Star gold */
+  --gold-200: #fff1c2;
+  --gold-300: #ffe08a;
+  --gold-400: #f6c453;
+  --gold-500: #e3a72f;
+  --gold-700: #8f600d;
+
+  /* Berry red & pine green */
+  --red-400: #f0434f;
+  --red-500: #d91f2d;
+  --red-700: #9d1020;
+  --green-500: #1f9d57;
+  --green-700: #14693a;
+
+  /* Candle-lit paper, for lyrics */
+  --cream-50: #fffaf0;
+  --cream-100: #fbf0d9;
+  --cream-300: #ead7ad;
+  --ink-900: #2b1a0e;
+  --ink-600: #6a5139;
+
+  --text: #f8f3e6;
+  --text-muted: #c3c8de;
+
+  --glass: rgb(10 17 48 / 0.74);
+  --glass-strong: rgb(7 12 36 / 0.92);
+  --glass-hover: rgb(246 196 83 / 0.1);
+  --line: rgb(246 196 83 / 0.26);
+  --line-strong: rgb(246 196 83 / 0.62);
+  --glow: 0 0 0 1px var(--line), 0 0 28px rgb(246 196 83 / 0.16), 0 14px 40px rgb(0 0 0 / 0.45);
+
+  --font-ui: 'Inter Variable', 'Noto Sans Telugu Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-telugu: 'Noto Sans Telugu Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --tap: 44px; /* minimum comfortable touch target */
+  --header-h: 0px;
+  --appbar-h: 64px;
+  --bottomnav-h: 64px;
+  --page-gutter: 14px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+    --bottomnav-h: 0px;
+    --page-gutter: 28px;
+  }
+}

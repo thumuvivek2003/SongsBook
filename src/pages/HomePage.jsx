@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { LuCirclePlus, LuClock, LuFileDown, LuMusic, LuSearchX, LuVideo } from 'react-icons/lu';
 import { Link } from 'react-router-dom';
 import garland from '../assets/images/bells-garland.webp';
@@ -12,6 +12,7 @@ import TextSizeControl from '../components/ui/TextSizeControl';
 import { SITE } from '../config/site';
 import { usePreferences } from '../context/PreferencesContext';
 import { getSongById, searchSongs, songs } from '../data/songs';
+import { useSessionStorage } from '../hooks/useLocalStorage';
 import { cx } from '../utils/cx';
 import { ROUTES } from '../utils/routes';
 
@@ -19,8 +20,9 @@ const videoSongs = songs.filter((song) => song.youtubeId);
 
 export default function HomePage() {
   const { recents, listScale, setListScale } = usePreferences();
-  const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState('all');
+  // Kept for the tab's lifetime so coming back from a song shows the same list, not a reset one.
+  const [query, setQuery] = useSessionStorage('songbook:home-query', '');
+  const [filter, setFilter] = useSessionStorage('songbook:home-filter', 'all');
 
   const recentSongs = useMemo(() => recents.map(getSongById).filter(Boolean), [recents]);
 
@@ -50,7 +52,7 @@ export default function HomePage() {
         </h1>
         <p className="hero__tagline">{SITE.tagline}</p>
         <p className="hero__meta">{songs.length} Songs · Lyrics · Video · Sing Together</p>
-        <img className="hero__garland" src={garland} alt="" aria-hidden="true" loading="lazy" />
+        <img className="hero__garland" src={garland} width="640" height="133" alt="" aria-hidden="true" />
       </section>
 
       <div className="home__toolbar">

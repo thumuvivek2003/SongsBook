@@ -17,7 +17,7 @@ import { getAdjacentSongs, getSongById, searchSongs, songs } from '../data/songs
 import { usePlayerPlacement } from '../hooks/usePlayerPlacement';
 import { isWakeLockSupported, useWakeLock } from '../hooks/useWakeLock';
 import { cx } from '../utils/cx';
-import { LYRICS_ONLY, ROUTES, songPath, VIEW_PARAM } from '../utils/routes';
+import { isLyricsOnlyView, ROUTES, songPath, VIDEO_VIEW, VIEW_PARAM } from '../utils/routes';
 
 export default function SongPage() {
   const { songId } = useParams();
@@ -34,7 +34,7 @@ function SongView({ song }) {
   const [sidebarQuery, setSidebarQuery] = useState('');
   const [isLinkCopied, setIsLinkCopied] = useState(false);
 
-  const isLyricsOnly = searchParams.get(VIEW_PARAM) === LYRICS_ONLY;
+  const isLyricsOnly = isLyricsOnlyView(searchParams);
   const isDarkLyrics = lyricsTheme === 'dark';
   const { previous, next } = getAdjacentSongs(song.id);
 
@@ -52,7 +52,7 @@ function SongView({ song }) {
   }, [song]);
 
   const setLyricsOnly = (lyricsOnly) =>
-    setSearchParams(lyricsOnly ? { [VIEW_PARAM]: LYRICS_ONLY } : {}, { replace: true });
+    setSearchParams(lyricsOnly ? {} : { [VIEW_PARAM]: VIDEO_VIEW }, { replace: true });
 
   const handlePlay = () => {
     play(song.id);
@@ -89,70 +89,71 @@ function SongView({ song }) {
       </aside>
 
       <header className="song-appbar">
-        <Link className="icon-btn" to={ROUTES.home} aria-label="Back to all songs">
-          <LuArrowLeft aria-hidden="true" />
-        </Link>
-        <span className="num-badge num-badge--lg song-appbar__badge" aria-hidden="true">
-          {song.number}
-        </span>
-        <h1 className="song-appbar__title">
-          <span className="song-appbar__num">{song.number}. </span>
-          {song.title}
-        </h1>
-        <div className="song-appbar__actions">
-          <FavoriteButton song={song} />
-          <button type="button" className="icon-btn" onClick={handleShare} aria-label="Share this song">
-            {isLinkCopied ? <LuCheck aria-hidden="true" /> : <LuShare2 aria-hidden="true" />}
-          </button>
-          <span className="visually-hidden" role="status">
-            {isLinkCopied ? 'Link copied' : ''}
+        <div className="song-appbar__row">
+          <Link className="icon-btn" to={ROUTES.home} aria-label="Back to all songs">
+            <LuArrowLeft aria-hidden="true" />
+          </Link>
+          <span className="num-badge num-badge--lg song-appbar__badge" aria-hidden="true">
+            {song.number}
           </span>
+          <h1 className="song-appbar__title">
+            <span className="song-appbar__num">{song.number}. </span>
+            {song.title}
+          </h1>
+          <div className="song-appbar__actions">
+            <FavoriteButton song={song} />
+            <button type="button" className="icon-btn" onClick={handleShare} aria-label="Share this song">
+              {isLinkCopied ? <LuCheck aria-hidden="true" /> : <LuShare2 aria-hidden="true" />}
+            </button>
+            <span className="visually-hidden" role="status">
+              {isLinkCopied ? 'Link copied' : ''}
+            </span>
+          </div>
+        </div>
+
+        {/* Reading options: icon-only so they stay out of the way of the lyrics. */}
+        <div className="song-tools" role="toolbar" aria-label="Reading options">
+          <div className="tool-group" role="group" aria-label="View">
+            <button type="button" className={cx('tool-btn', isLyricsOnly && 'is-active')} aria-pressed={isLyricsOnly} aria-label="Lyrics only" title="Lyrics only" onClick={() => setLyricsOnly(true)}>
+              <LuFileText aria-hidden="true" />
+            </button>
+            <button type="button" className={cx('tool-btn', !isLyricsOnly && 'is-active')} aria-pressed={!isLyricsOnly} aria-label="Video with lyrics" title="Video with lyrics" onClick={() => setLyricsOnly(false)}>
+              <LuVideo aria-hidden="true" />
+            </button>
+          </div>
+
+          {isWakeLockSupported && (
+            <button
+              type="button"
+              className={cx('tool-btn', keepAwake && 'is-active')}
+              aria-pressed={keepAwake}
+              aria-label="Keep the screen on"
+              title={keepAwake ? 'Screen stays on while you sing' : 'Screen may turn off'}
+              onClick={() => setKeepAwake(!keepAwake)}
+            >
+              <LuSmartphone aria-hidden="true" />
+            </button>
+          )}
+
+          <button
+            type="button"
+            className="tool-btn"
+            aria-pressed={isDarkLyrics}
+            aria-label="Dark lyrics page"
+            title={isDarkLyrics ? 'Switch to light page' : 'Switch to dark page'}
+            onClick={() => setLyricsTheme(isDarkLyrics ? 'light' : 'dark')}
+          >
+            {isDarkLyrics ? <LuSun aria-hidden="true" /> : <LuMoon aria-hidden="true" />}
+          </button>
+
+          <TextSizeControl compact label="Lyrics text size" value={lyricsScale} onChange={setLyricsScale} />
+          <FontPicker iconOnly id="lyrics-font" value={lyricsFont} onChange={setLyricsFont} />
         </div>
       </header>
 
       {!isLyricsOnly && placement !== 'docked' && <VideoPoster song={song} onPlay={handlePlay} />}
 
       <section className="song-body">
-        <div className="song-toolbar">
-          <div className="segmented" role="group" aria-label="View">
-            <button type="button" className={cx('segmented__btn', !isLyricsOnly && 'is-active')} aria-pressed={!isLyricsOnly} onClick={() => setLyricsOnly(false)}>
-              <LuVideo aria-hidden="true" />
-              <span>Video + Lyrics</span>
-            </button>
-            <button type="button" className={cx('segmented__btn', isLyricsOnly && 'is-active')} aria-pressed={isLyricsOnly} onClick={() => setLyricsOnly(true)}>
-              <LuFileText aria-hidden="true" />
-              <span>Lyrics only</span>
-            </button>
-          </div>
-
-          <div className="song-toolbar__tools">
-            {isWakeLockSupported && (
-              <button
-                type="button"
-                className={cx('pill', keepAwake ? 'pill--gold' : 'pill--ghost')}
-                aria-pressed={keepAwake}
-                onClick={() => setKeepAwake(!keepAwake)}
-                title="Stop the screen from turning off while you sing"
-              >
-                <LuSmartphone aria-hidden="true" />
-                <span>Screen on</span>
-              </button>
-            )}
-            <button
-              type="button"
-              className="pill pill--ghost"
-              aria-pressed={isDarkLyrics}
-              onClick={() => setLyricsTheme(isDarkLyrics ? 'light' : 'dark')}
-              title="Switch the lyrics between a light and a dark page"
-            >
-              {isDarkLyrics ? <LuSun aria-hidden="true" /> : <LuMoon aria-hidden="true" />}
-              <span>{isDarkLyrics ? 'Light page' : 'Dark page'}</span>
-            </button>
-            <FontPicker id="lyrics-font" value={lyricsFont} onChange={setLyricsFont} />
-            <TextSizeControl value={lyricsScale} onChange={setLyricsScale} />
-          </div>
-        </div>
-
         <LyricsPanel song={song} scaleIndex={lyricsScale} fontId={lyricsFont} theme={lyricsTheme} />
 
         <FindSongHelp song={song} />

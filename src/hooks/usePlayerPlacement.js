@@ -1,6 +1,6 @@
 import { useMatch, useSearchParams } from 'react-router-dom';
 import { usePlayer } from '../context/PlayerContext';
-import { LYRICS_ONLY, ROUTES, VIEW_PARAM } from '../utils/routes';
+import { isLyricsOnlyView, ROUTES } from '../utils/routes';
 
 /**
  * Where the single, persistent video player should sit right now:
@@ -15,6 +15,5 @@ export function usePlayerPlacement() {
 
   if (!currentSong) return 'none';
   const isOnPlayingSong = Number(songMatch?.params.songId) === currentSong.id;
-  const isLyricsOnly = searchParams.get(VIEW_PARAM) === LYRICS_ONLY;
-  return isOnPlayingSong && !isLyricsOnly ? 'docked' : 'mini';
+  return isOnPlayingSong && !isLyricsOnlyView(searchParams) ? 'docked' : 'mini';
 }

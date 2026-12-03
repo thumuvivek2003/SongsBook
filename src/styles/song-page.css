@@ -18,16 +18,20 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px;
   height: calc(var(--appbar-h) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) 6px 0;
   background: var(--glass-strong);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+
+.song-appbar__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  height: var(--appbar-title-h);
 }
 
 .song-appbar__badge {
@@ -131,21 +135,6 @@
   display: grid;
   gap: 14px;
   padding: 14px var(--page-gutter) 0;
-}
-
-.song-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-}
-
-.song-toolbar__tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
 }
 
 /* ---------- Lyrics ---------- */
@@ -335,13 +324,17 @@
     position: static;
     grid-column: 2;
     grid-row: 1;
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    gap: 14px;
     height: auto;
     padding: 12px 14px;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--glass);
+  }
+
+  .song-appbar__row {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    gap: 14px;
+    height: auto;
   }
 
   .song-appbar__badge {

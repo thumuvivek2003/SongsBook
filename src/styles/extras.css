@@ -160,3 +160,183 @@
 .footer__praise span {
   display: block;
 }
+
+/* ---------- Song page: icon tool strip under the title ---------- */
+.song-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: var(--appbar-tools-h);
+  padding: 0 6px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.song-tools::-webkit-scrollbar {
+  display: none;
+}
+
+.tool-group {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.tool-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--text);
+  font-size: 1.2rem;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.tool-btn:active {
+  transform: scale(0.9);
+}
+
+.tool-btn:hover {
+  border-color: var(--line-strong);
+}
+
+.tool-btn.is-active {
+  border-color: var(--gold-300);
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+  color: var(--night-950);
+  box-shadow: 0 0 14px rgb(246 196 83 / 0.45);
+}
+
+.tool-group .tool-btn {
+  width: 42px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+}
+
+.tool-group .tool-btn.is-active {
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+}
+
+.song-tools .text-size {
+  flex: none;
+}
+
+/* Font picker as a round icon: the real <select> sits invisibly on top, so a tap opens the native list. */
+.font-picker--icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.font-picker--icon svg {
+  position: static;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.font-picker--icon select {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.font-picker--icon:focus-within {
+  outline: 3px solid var(--gold-300);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .song-tools {
+    justify-content: flex-end;
+    gap: 10px;
+    height: auto;
+    padding: 12px 0 0;
+    overflow: visible;
+  }
+}
+
+/* ---------- Resizable docked video ---------- */
+.player--docked .player__stage {
+  width: calc(100% * var(--video-scale, 1));
+  margin-inline: auto;
+}
+
+.player__resize {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  background: #000;
+  cursor: ns-resize;
+  touch-action: none; /* the drag must not scroll the page */
+}
+
+.player__resize::before {
+  content: '';
+  width: 48px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.55);
+  transition: background-color 0.2s var(--ease);
+}
+
+.player__resize:hover::before,
+.player__resize:active::before {
+  background: var(--gold-300);
+}
+
+.player__resize:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- Draggable mini player ---------- */
+.player__grip {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+.player__grip:active {
+  cursor: grabbing;
+  color: var(--gold-300);
+}
+
+.player.is-gesturing iframe {
+  pointer-events: none;
+}
+
+.player--mini.is-gesturing {
+  animation: none;
+  box-shadow:
+    0 0 0 2px var(--gold-300),
+    0 16px 40px rgb(0 0 0 / 0.7);
+}

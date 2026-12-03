@@ -48,7 +48,9 @@
 
   --tap: 44px; /* minimum comfortable touch target */
   --header-h: 0px;
-  --appbar-h: 64px;
+  --appbar-title-h: 60px; /* song page: title row… */
+  --appbar-tools-h: 50px; /* …plus the icon tool strip */
+  --appbar-h: calc(var(--appbar-title-h) + var(--appbar-tools-h));
   --bottomnav-h: 64px;
   --page-gutter: 14px;
 

@@ -22,7 +22,7 @@ export default function SongRow({ song, lyricsOnlyLinks }) {
 
   const handlePlayVideo = () => {
     play(song.id);
-    navigate(songPath(song.id));
+    navigate(songPath(song.id, { lyricsOnly: false }));
   };
 
   return (

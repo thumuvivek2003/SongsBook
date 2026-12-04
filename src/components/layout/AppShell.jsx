@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation, useMatch, useNavigationType } from 'react-router-dom';
-import { usePlayerPlacement } from '../../hooks/usePlayerPlacement';
+import { usePlayer } from '../../context/PlayerContext';
+import { getSongById } from '../../data/songs';
 import { cx } from '../../utils/cx';
 import { ROUTES } from '../../utils/routes';
 import PlayerDock from '../player/PlayerDock';
@@ -47,13 +48,16 @@ function useScrollMemory(pathname) {
  */
 export default function AppShell() {
   const { pathname } = useLocation();
-  const isSongRoute = Boolean(useMatch(ROUTES.song));
-  const placement = usePlayerPlacement();
+  const songMatch = useMatch(ROUTES.song);
+  const isSongRoute = Boolean(songMatch);
+  const { currentSong } = usePlayer();
+  // Mirrors PlayerDock: playing, or an open song whose video is ready to play.
+  const hasPlayer = Boolean(currentSong) || Boolean(getSongById(songMatch?.params.songId)?.youtubeId);
 
   useScrollMemory(pathname);
 
   return (
-    <div className={cx('shell', isSongRoute && 'shell--song', placement === 'mini' && 'shell--mini-player')}>
+    <div className={cx('shell', isSongRoute && 'shell--song', hasPlayer && 'shell--mini-player')}>
       <Backdrop />
       <a className="skip-link" href="#main">
         Skip to content

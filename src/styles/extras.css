@@ -276,67 +276,93 @@
   }
 }
 
-/* ---------- Resizable docked video ---------- */
-.player--docked .player__stage {
-  width: calc(100% * var(--video-scale, 1));
-  margin-inline: auto;
+.tool-btn--video {
+  color: var(--red-400);
+  font-size: 1.35rem;
 }
 
-.player__resize {
-  display: grid;
-  place-items: center;
-  height: 22px;
-  background: #000;
-  cursor: ns-resize;
-  touch-action: none; /* the drag must not scroll the page */
+.tool-btn--video.is-active {
+  color: var(--red-700);
 }
 
-.player__resize::before {
-  content: '';
-  width: 48px;
-  height: 5px;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 0.55);
-  transition: background-color 0.2s var(--ease);
+/* ---------- Song titles: Telugu first, English spelling beneath ---------- */
+.song-row__te {
+  display: block;
+  font-family: var(--font-telugu);
+  line-height: 1.45;
 }
 
-.player__resize:hover::before,
-.player__resize:active::before {
-  background: var(--gold-300);
-}
-
-.player__resize:focus-visible {
-  outline-offset: -3px;
-}
-
-/* ---------- Draggable mini player ---------- */
-.player__grip {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 44px;
-  flex: none;
-  padding: 0;
-  border: 0;
-  background: none;
+.song-row__en {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.74em;
+  font-weight: 500;
+  line-height: 1.25;
   color: var(--text-muted);
-  font-size: 1.3rem;
-  cursor: grab;
-  touch-action: none;
+  text-shadow: none;
 }
 
-.player__grip:active {
-  cursor: grabbing;
-  color: var(--gold-300);
+.song-picker__title [lang='te'] {
+  display: block;
+  font-family: var(--font-telugu);
+  line-height: 1.45;
 }
 
-.player.is-gesturing iframe {
-  pointer-events: none;
+.song-picker__title small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
-.player--mini.is-gesturing {
-  animation: none;
-  box-shadow:
-    0 0 0 2px var(--gold-300),
-    0 16px 40px rgb(0 0 0 / 0.7);
+.find-help__text [lang='te'] {
+  font-family: var(--font-telugu);
+}
+
+.sheet-song__title > span:last-child {
+  font-family: var(--sheet-font, var(--font-telugu));
+  line-height: 1.35;
+}
+
+.sheet-song__en {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.72em;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #444;
+}
+
+/* ---------- Living backdrop: the night scene drifts very slowly ---------- */
+.backdrop__image {
+  transform-origin: 76% 40%; /* grow from the star, so it stays in frame */
+  animation: backdrop-drift 80s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes backdrop-drift {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(-1.5%, 1.2%, 0);
+  }
+}
+
+/* The star breathes: a soft glow that swells and fades over the scene. */
+.backdrop__shade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 32% at 76% 22%, rgb(255 226 150 / 0.2), transparent 70%);
+  animation: star-breathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes star-breathe {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
 }

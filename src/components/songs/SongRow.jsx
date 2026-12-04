@@ -8,21 +8,21 @@ import { getYouTubeSearchUrl } from '../../utils/youtube';
 import FavoriteButton from '../ui/FavoriteButton';
 
 /**
- * One song in a list. Tapping the row opens the lyrics; the red button starts
- * the video. Opening lyrics never interrupts whatever is already playing.
+ * One song in a list, titled in Telugu with the English spelling underneath.
+ * Tapping the row opens the lyrics; the red button also starts the video in
+ * the bottom player. Opening lyrics never interrupts whatever is playing.
  */
-export default function SongRow({ song, lyricsOnlyLinks }) {
+export default function SongRow({ song }) {
   const { currentSong, isPlaying, play } = usePlayer();
   const navigate = useNavigate();
   const openSongMatch = useMatch(ROUTES.song);
 
   const isOpen = Number(openSongMatch?.params.songId) === song.id;
   const isNowPlaying = currentSong?.id === song.id && isPlaying;
-  const lyricsTo = songPath(song.id, { lyricsOnly: lyricsOnlyLinks });
 
   const handlePlayVideo = () => {
     play(song.id);
-    navigate(songPath(song.id, { lyricsOnly: false }));
+    navigate(songPath(song.id));
   };
 
   return (
@@ -39,14 +39,17 @@ export default function SongRow({ song, lyricsOnlyLinks }) {
         )}
       </span>
 
-      <Link className="song-row__title" to={lyricsTo} aria-current={isOpen ? 'page' : undefined}>
+      <Link className="song-row__title" to={songPath(song.id)} aria-current={isOpen ? 'page' : undefined}>
         <span className="visually-hidden">Song {song.id}: </span>
-        {song.title}
+        <span className="song-row__te" lang="te">
+          {song.titleTelugu}
+        </span>
+        <span className="song-row__en">{song.title}</span>
         {isNowPlaying && <span className="visually-hidden"> (now playing)</span>}
       </Link>
 
       <div className="song-row__actions">
-        <Link className="pill pill--ghost song-row__lyrics" to={lyricsTo} tabIndex={-1} aria-hidden="true">
+        <Link className="pill pill--ghost song-row__lyrics" to={songPath(song.id)} tabIndex={-1} aria-hidden="true">
           <LuFileText aria-hidden="true" />
           <span>Lyrics</span>
         </Link>
@@ -58,7 +61,7 @@ export default function SongRow({ song, lyricsOnlyLinks }) {
         ) : (
           <a
             className="pill pill--ghost song-row__video"
-            href={getYouTubeSearchUrl(song.title)}
+            href={getYouTubeSearchUrl(song)}
             target="_blank"
             rel="noreferrer"
             aria-label={`Search YouTube for ${song.title}`}

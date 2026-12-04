@@ -1,6 +1,6 @@
 import { LuSearch, LuX } from 'react-icons/lu';
 
-export default function SearchBar({ value, onChange, placeholder = 'Search by name or number…' }) {
+export default function SearchBar({ value, onChange, placeholder = 'Search in English or తెలుగు…' }) {
   return (
     <div className="search" role="search">
       <LuSearch className="search__icon" aria-hidden="true" />

@@ -26,7 +26,10 @@ export default function SongSheet({ songs, settings, fontFamily, fontSizePt }) {
           <section key={song.id} className="sheet-song">
             <h2 className="sheet-song__title">
               <span className="sheet-song__num">{song.id}</span>
-              <span>{song.title}</span>
+              <span>
+                {song.titleTelugu}
+                <small className="sheet-song__en" lang="en">{song.title}</small>
+              </span>
             </h2>
             {labelSections(song.lyrics).map((section, index) => (
               <p key={`${section.type}-${index}`} className={cx('sheet-song__stanza', section.isNamed && 'sheet-song__stanza--refrain')}>

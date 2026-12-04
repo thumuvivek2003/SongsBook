@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { LuArrowLeft, LuCheck, LuChevronLeft, LuChevronRight, LuFileText, LuSearchX, LuMoon, LuShare2, LuSmartphone, LuSun, LuVideo } from 'react-icons/lu';
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { FaYoutube } from 'react-icons/fa6';
+import { LuArrowLeft, LuCheck, LuChevronLeft, LuChevronRight, LuMoon, LuSearchX, LuShare2, LuSmartphone, LuSun } from 'react-icons/lu';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import LyricsPanel from '../components/lyrics/LyricsPanel';
-import VideoPoster from '../components/player/VideoPoster';
 import FindSongHelp from '../components/songs/FindSongHelp';
 import SearchBar from '../components/songs/SearchBar';
 import SongList from '../components/songs/SongList';
@@ -14,10 +14,9 @@ import { SITE } from '../config/site';
 import { usePlayer } from '../context/PlayerContext';
 import { usePreferences } from '../context/PreferencesContext';
 import { getAdjacentSongs, getSongById, searchSongs, songs } from '../data/songs';
-import { usePlayerPlacement } from '../hooks/usePlayerPlacement';
 import { isWakeLockSupported, useWakeLock } from '../hooks/useWakeLock';
 import { cx } from '../utils/cx';
-import { isLyricsOnlyView, ROUTES, songPath, VIDEO_VIEW, VIEW_PARAM } from '../utils/routes';
+import { ROUTES, songPath } from '../utils/routes';
 
 export default function SongPage() {
   const { songId } = useParams();
@@ -26,16 +25,19 @@ export default function SongPage() {
   return song ? <SongView key={song.id} song={song} /> : <Navigate to={ROUTES.home} replace />;
 }
 
+/**
+ * The page is always lyrics-first. The video, when there is one, plays in the
+ * floating player at the bottom (see PlayerDock) so it never covers the words.
+ */
 function SongView({ song }) {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const { play } = usePlayer();
+  const { currentSong, isPlaying, play, togglePlayback } = usePlayer();
   const { addRecent, lyricsScale, setLyricsScale, lyricsFont, setLyricsFont, lyricsTheme, setLyricsTheme, keepAwake, setKeepAwake } = usePreferences();
-  const placement = usePlayerPlacement();
   const [sidebarQuery, setSidebarQuery] = useState('');
   const [isLinkCopied, setIsLinkCopied] = useState(false);
 
-  const isLyricsOnly = isLyricsOnlyView(searchParams);
   const isDarkLyrics = lyricsTheme === 'dark';
+  const isThisSongLoaded = currentSong?.id === song.id;
+  const isThisSongPlaying = isThisSongLoaded && isPlaying;
   const { previous, next } = getAdjacentSongs(song.id);
 
   useWakeLock(keepAwake);
@@ -51,19 +53,16 @@ function SongView({ song }) {
     };
   }, [song]);
 
-  const setLyricsOnly = (lyricsOnly) =>
-    setSearchParams(lyricsOnly ? {} : { [VIEW_PARAM]: VIDEO_VIEW }, { replace: true });
-
-  const handlePlay = () => {
-    play(song.id);
-    setLyricsOnly(false);
+  const handleVideoButton = () => {
+    if (isThisSongLoaded) togglePlayback();
+    else play(song.id);
   };
 
   const handleShare = async () => {
     const url = new URL(`${import.meta.env.BASE_URL}${songPath(song.id).slice(1)}`, window.location.origin).href;
     try {
       if (navigator.share) {
-        await navigator.share({ title: song.title, text: `${song.number}. ${song.title} — ${SITE.name}`, url });
+        await navigator.share({ title: song.titleTelugu, text: `${song.number}. ${song.titleTelugu} (${song.title}) — ${SITE.name}`, url });
       } else {
         await navigator.clipboard.writeText(url);
         setIsLinkCopied(true);
@@ -77,14 +76,9 @@ function SongView({ song }) {
   return (
     <>
       <aside className="song-sidebar panel" aria-label="All songs">
-        <SearchBar value={sidebarQuery} onChange={setSidebarQuery} placeholder="Search songs…" />
+        <SearchBar value={sidebarQuery} onChange={setSidebarQuery} />
         <div className="song-sidebar__list">
-          <SongList
-            songs={searchSongs(songs, sidebarQuery)}
-            variant="compact"
-            lyricsOnlyLinks={isLyricsOnly}
-            emptyState={<EmptyState icon={LuSearchX} title="No songs found" />}
-          />
+          <SongList songs={searchSongs(songs, sidebarQuery)} variant="compact" emptyState={<EmptyState icon={LuSearchX} title="No songs found" />} />
         </div>
       </aside>
 
@@ -97,8 +91,11 @@ function SongView({ song }) {
             {song.number}
           </span>
           <h1 className="song-appbar__title">
-            <span className="song-appbar__num">{song.number}. </span>
-            {song.title}
+            <span className="song-appbar__te" lang="te">
+              <span className="song-appbar__num">{song.number}. </span>
+              {song.titleTelugu}
+            </span>
+            <span className="song-appbar__en">{song.title}</span>
           </h1>
           <div className="song-appbar__actions">
             <FavoriteButton song={song} />
@@ -113,14 +110,18 @@ function SongView({ song }) {
 
         {/* Reading options: icon-only so they stay out of the way of the lyrics. */}
         <div className="song-tools" role="toolbar" aria-label="Reading options">
-          <div className="tool-group" role="group" aria-label="View">
-            <button type="button" className={cx('tool-btn', isLyricsOnly && 'is-active')} aria-pressed={isLyricsOnly} aria-label="Lyrics only" title="Lyrics only" onClick={() => setLyricsOnly(true)}>
-              <LuFileText aria-hidden="true" />
+          {song.youtubeId && (
+            <button
+              type="button"
+              className={cx('tool-btn', 'tool-btn--video', isThisSongPlaying && 'is-active')}
+              aria-pressed={isThisSongPlaying}
+              aria-label={isThisSongPlaying ? 'Pause the video' : 'Play the video'}
+              title={isThisSongPlaying ? 'Pause the video' : 'Play the video'}
+              onClick={handleVideoButton}
+            >
+              <FaYoutube aria-hidden="true" />
             </button>
-            <button type="button" className={cx('tool-btn', !isLyricsOnly && 'is-active')} aria-pressed={!isLyricsOnly} aria-label="Video with lyrics" title="Video with lyrics" onClick={() => setLyricsOnly(false)}>
-              <LuVideo aria-hidden="true" />
-            </button>
-          </div>
+          )}
 
           {isWakeLockSupported && (
             <button
@@ -151,8 +152,6 @@ function SongView({ song }) {
         </div>
       </header>
 
-      {!isLyricsOnly && placement !== 'docked' && <VideoPoster song={song} onPlay={handlePlay} />}
-
       <section className="song-body">
         <LyricsPanel song={song} scaleIndex={lyricsScale} fontId={lyricsFont} theme={lyricsTheme} />
 
@@ -160,12 +159,12 @@ function SongView({ song }) {
 
         <nav className="song-pager" aria-label="Previous and next song">
           {previous ? (
-            <Link className="song-pager__link" to={songPath(previous.id, { lyricsOnly: isLyricsOnly })}>
+            <Link className="song-pager__link" to={songPath(previous.id)}>
               <LuChevronLeft aria-hidden="true" />
               <span>
                 <span className="song-pager__hint">Previous</span>
-                <span className="song-pager__title">
-                  {previous.number}. {previous.title}
+                <span className="song-pager__title" lang="te">
+                  {previous.number}. {previous.titleTelugu}
                 </span>
               </span>
             </Link>
@@ -173,11 +172,11 @@ function SongView({ song }) {
             <span />
           )}
           {next && (
-            <Link className="song-pager__link song-pager__link--next" to={songPath(next.id, { lyricsOnly: isLyricsOnly })}>
+            <Link className="song-pager__link song-pager__link--next" to={songPath(next.id)}>
               <span>
                 <span className="song-pager__hint">Next</span>
-                <span className="song-pager__title">
-                  {next.number}. {next.title}
+                <span className="song-pager__title" lang="te">
+                  {next.number}. {next.titleTelugu}
                 </span>
               </span>
               <LuChevronRight aria-hidden="true" />

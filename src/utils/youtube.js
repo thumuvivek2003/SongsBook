@@ -23,11 +23,14 @@ export function extractYouTubeId(input) {
 
 export const getYouTubeThumbnail = (videoId) => `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 
-export const getYouTubeSearchUrl = (title) =>
-  `https://www.youtube.com/results?search_query=${encodeURIComponent(`${title} Telugu Christmas song`)}`;
+/** Telugu words find Telugu songs far more reliably than an English spelling of them. */
+const searchTerms = (song) => song.titleTelugu || song.title;
 
-export const getGoogleSearchUrl = (title) =>
-  `https://www.google.com/search?q=${encodeURIComponent(`${title} Telugu Christmas song lyrics`)}`;
+export const getYouTubeSearchUrl = (song) =>
+  `https://www.youtube.com/results?search_query=${encodeURIComponent(`${searchTerms(song)} Telugu Christmas song`)}`;
+
+export const getGoogleSearchUrl = (song) =>
+  `https://www.google.com/search?q=${encodeURIComponent(`${searchTerms(song)} Telugu Christmas song lyrics`)}`;
 
 let apiPromise = null;
 

@@ -8,15 +8,4 @@ export const ROUTES = Object.freeze({
   song: '/song/:songId',
 });
 
-export const VIEW_PARAM = 'view';
-export const VIDEO_VIEW = 'video';
-
-/**
- * Path to a song. Lyrics-only is the default view (fast, no data use while
- * carolling); pass `lyricsOnly: false` to open the video above the lyrics.
- */
-export const songPath = (id, { lyricsOnly = true } = {}) =>
-  `/song/${id}${lyricsOnly ? '' : `?${VIEW_PARAM}=${VIDEO_VIEW}`}`;
-
-/** True unless the URL explicitly asks for the video view. */
-export const isLyricsOnlyView = (searchParams) => searchParams.get(VIEW_PARAM) !== VIDEO_VIEW;
+export const songPath = (id) => `/song/${id}`;

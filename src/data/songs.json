@@ -1,12 +1,13 @@
 [
-  {"id": 1, "title": "Sarvalokamantha Sambaralu Bhulokamantha", "youtubeUrl": "", "lyricsArePlaceholder": true,
+  {"id": 1, "title": "Sarvalokamantha Sambaralu Bhulokamantha", "titleTelugu": "సర్వలోకమంతా సంబరాలు భూలోకమంతా నాట్యాలు", "youtubeUrl": "", "lyricsCredit": "Lyrics as sung by our carol team",
     "lyrics": [
-      {"type": "pallavi", "lines": ["సర్వలోకమంతా సంబరాలు", "భూలోకమంతా ఉత్సవాలు", "రాజాధిరాజు యేసు పుట్టెను", "మనకొరకు వచ్చెను (2)"]},
-      {"type": "charanam", "lines": ["బేత్లెహేములో ఈ శుభరేయిలో", "దేవపుత్రుడు జన్మించెను", "పశుల పాకలో వినయరూపమై", "లోకరక్షకుడు జన్మించెను (2)"]},
-      {"type": "charanam", "lines": ["దూతల గానములు ఆకాశములో", "మారుమ్రోగెను ఈ రేయిలో", "గొల్లలు చూసిరి ఆనందముతో", "రాజుని సేవించిరి ప్రేమతో (2)"]}
+      {"type": "pallavi", "lines": ["సర్వలోకమంతా సంబరాలు భూలోకమంతా నాట్యాలు (2)"]},
+      {"type": "charanam", "lines": ["దేవాది దేవుడు పుట్టాడని శ్రీ యేసు రాజు జన్మించేనని (2)", "ప్రతిచోట సంబరాలు ఆనందగానాలు", "హల్లెలూయ గీతాలు సంతోష నాట్యాలు"]},
+      {"type": "charanam", "lines": ["ఇమ్మానుయేలుగా పుట్టాడని తోడుగా మనతో ఉంటాడని (2)", "ప్రతిచోట సంబరాలు ఆనందగానాలు", "హల్లెలూయ గీతాలు సంతోష నాట్యాలు"]},
+      {"type": "charanam", "lines": ["రక్షకుడు యేసు పుట్టాడని రక్షణ భాగ్యం ఇస్తాడని (2)", "ప్రతిచోట సంబరాలు ఆనందగానాలు", "హల్లెలూయ గీతాలు సంతోష నాట్యాలు"]}
     ]
   },
-  {"id": 2, "title": "Kristu Puttenu Pasula Pakalo", "youtubeUrl": "https://www.youtube.com/watch?v=gyaqJU9rVS0", "lyricsSource": "https://christianslavetelugu.com/lyrics/kreesthu-puttenu-pashula/",
+  {"id": 2, "title": "Kristu Puttenu Pasula Pakalo", "titleTelugu": "క్రీస్తు పుట్టెను పశుల పాకలో", "youtubeUrl": "https://www.youtube.com/watch?v=gyaqJU9rVS0", "lyricsSource": "https://christianslavetelugu.com/lyrics/kreesthu-puttenu-pashula/",
     "lyrics": [
       {"type": "pallavi", "lines": ["క్రీస్తు పుట్టెను పశుల పాకలో", "పాపమంతయు రూపు మాపను", "సర్వలోకమున్ విమోచింపను", "రారాజు పుడమిపై జన్మించెను – 2"]},
       {"type": "chorus", "lines": ["సంతోషమే సమాధానమే", "ఆనందమే పరమానందమే – 2", "అరె గొల్లలొచ్చి జ్ఞానులొచ్చి", "యేసుని చూచి కానుకలిచ్చి", "పాటలుపాడి నాట్యములాడి పరవశించిరే"]},
@@ -14,8 +15,14 @@
       {"type": "charanam", "lines": ["కరుణగల రక్షకుడు ధర కేగెను", "పరమును వీడి కడు దీనుడాయెను – 2", "వరముల నొసగ పరమ తండ్రి తనయుని", "మనకొసగెను రక్షకుని ఈ శుభవేళ – 2"]}
     ]
   },
-  {"id": 3, "title": "Dhivinche Devudu", "youtubeUrl": "", "lyrics": []},
-  {"id": 4, "title": "Em Vintharo Idhem Kanthiro", "youtubeUrl": "https://www.youtube.com/watch?v=7dRP8wJWBNU", "lyricsSource": "https://www.youtube.com/watch?v=7dRP8wJWBNU",
+  {"id": 3, "title": "Dhivinche Devudu", "titleTelugu": "దీవించె దేవుడు యేసు", "youtubeUrl": "", "lyricsCredit": "Lyrics as sung by our carol team",
+    "lyrics": [
+      {"type": "pallavi", "lines": ["దీవించె దేవుడు యేసు, రక్షించి రక్షకుడు యేసు", "రక్షకుడగు ప్రభు యేసు, మరియ గర్భాన జన్మించెను (2)"]},
+      {"type": "charanam", "lines": ["పరమునుండి వచ్చెను, దీవెనలెన్నో తెచ్చెను", "ఆశీర్వాదము నీయుటకు, యేసురాజు జన్మించెను", "గంతులేయగా రండి, ఆహా నాట్యమాడగా రండి", "ఓహో నాట్యమాడగా రండి"]},
+      {"type": "charanam", "lines": ["రక్షణ లేని లోకంలో, రక్షకుడు పుట్టెను", "లోకమంతా రక్షింపగాను, యేసురాజు జన్మించెను", "గంతులేయగా రండి, ఆహా నాట్యమాడగా రండి", "ఓహో నాట్యమాడగా రండి"]}
+    ]
+  },
+  {"id": 4, "title": "Em Vintharo Idhem Kanthiro", "titleTelugu": "ఏం వింతరో ఇదేం కాంతిరో", "youtubeUrl": "https://www.youtube.com/watch?v=7dRP8wJWBNU", "lyricsSource": "https://www.youtube.com/watch?v=7dRP8wJWBNU",
     "lyrics": [
       {"type": "pallavi", "lines": ["ఏం వింతరో ఇదేం కాంతిరో", "జనులందరికీ మహా సంబరమంటరో", "ఆ ఎలుగు సూడలేక కళ్ళు సెదిరిపోయే", "సంతోషం పట్టలేక మనసు మూగబాయె"]},
       {"type": "charanam", "lines": ["పశువుల తొట్టి పొత్తిగుడ్డల చుట్టలో", "మన సింతలు దీర్చోడు మన బాధలు బాపోడు", "దావీదు పురములో రక్షకుడు ఎలిసె", "ఆలస్యమేల ఇక ఆనవాలు తెలిసె"]},
@@ -23,23 +30,36 @@
       {"type": "charanam", "lines": ["మెస్సీయ వస్తని ఎదురుచూస్తే ఇంతదాక", "వచ్చిండదిగో సూడు మురుస్తుంది పసులపాక", "వినవచ్చుచున్నది సక్కగాను శిశువు కేక", "సాటుదాం అందరికీ రక్షకుడు యేసురాక"]}
     ]
   },
-  {"id": 5, "title": "Orey Chinna Anna Orey Pedda Anna", "youtubeUrl": "", "lyrics": []},
-  {"id": 6, "title": "Ayyarey Sayyarey Jai Kottu", "youtubeUrl": "", "lyrics": []},
-  {"id": 7, "title": "Thara Velisindi Ah Ningilo", "youtubeUrl": "https://www.youtube.com/watch?v=NXMxdRBBmZk", "lyricsSource": "https://www.youtube.com/watch?v=NXMxdRBBmZk",
+  {"id": 5, "title": "Orey Chinna Anna Orey Pedda Anna", "titleTelugu": "ఒరే చిన్నన్న ఒరే పెద్దన్న", "youtubeUrl": "", "lyricsCredit": "Lyrics as sung by our carol team",
+    "lyrics": [
+      {"type": "pallavi", "lines": ["ఒరే చిన్నన్న - ఒరే పెద్దన్న", "ఒరే జానన్న ఒకే జానతన్నా", "పోదాము రండిరో బెత్లేహేముకు!", "ఆ.. పోదాము రండిరో బెత్లేహేముకు"]},
+      {"type": "charanam", "lines": ["దావీదు పురములో రక్షకుడు పుట్టాడు", "దేవుని దూతలు మనకు తెలియజేశారు", "సంతోషమే సంతోషమే.. సంతోషమే మనకు సమాధానమే"]},
+      {"type": "charanam", "lines": ["పశువుల తొట్టిలో పరుండిన ప్రభువు", "శాపము తొలగింప ధరముపై దిగివచ్చెను", "సంతోషమే సంతోషమే.. సంతోషమే మనకు సమాధానమే"]}
+    ]
+  },
+  {"id": 6, "title": "Ayyarey Sayyarey Jai Kottu", "titleTelugu": "అయ్యారే సయ్యారే సయ్యా జై కొట్టు యేసయ్యకు", "youtubeUrl": "", "lyricsCredit": "Lyrics as sung by our carol team",
+    "lyrics": [
+      {"type": "pallavi", "lines": ["అయ్యారే సయ్యారే సయ్యా", "జై కొట్టు యేసయ్యకు (2)"]},
+      {"type": "anu-pallavi", "lines": ["కొండల్లో కోనల్లో పల్లె సీమల్లో (2)", "బండెక్కి పోదామురన్న", "యేసు బండెక్కి పోదామురన్న", "యేసు మాటలన్నీ చెపుదామురన్న (2)"]},
+      {"type": "charanam", "lines": ["చుక్క తెలిపెను మనకు ఆ యేసే పుట్టెనని (2)", "దివి నుండి భువికొచ్చే మనకోరకే ఆ ప్రభువు", "చక్కని మార్గంబు చూపించే మన కొరకు", "చక్కని మార్గంబు చూపించే మన కొరకు ||జై||"]},
+      {"type": "charanam", "lines": ["పాపం పండిపోయే పగలే ఒక రేయాయే", "వెన్నెల చీకటులాయే విడువంగా బ్రతుకులాయే", "ఎదారి కానరాక చిమ్మ చీకటులాయే ||జై||"]}
+    ]
+  },
+  {"id": 7, "title": "Thara Velisindi Ah Ningilo", "titleTelugu": "తార వెలిసింది ఆ నింగిలో ధరణి మురిసింది", "youtubeUrl": "https://www.youtube.com/watch?v=NXMxdRBBmZk", "lyricsSource": "https://www.youtube.com/watch?v=NXMxdRBBmZk",
     "lyrics": [
       {"type": "pallavi", "lines": ["తార వెలిసింది ఆ నింగిలో ధరణి మురిసింది", "దూత వచ్చింది సువార్తను మాకు తెలిపింది (2)", "రాజులకు రాజు పుట్టాడని", "యూదుల రాజు ఉదయించాడని (2) ||తార||"]},
       {"type": "charanam", "lines": ["మందను విడచి మమ్మును మరచి", "మేమంతా కలిసి వెళ్ళాములే", "ఆ ఊరిలో ఆ పాకలో", "స్తుతి గానాలు పాడాములే (2)", "సంతోషమే ఇక సంబరమే", "లోక రక్షణ ఆనందమే", "స్తోత్రార్పణే మా రారాజుకే", "ఇది క్రిస్మస్ ఆర్భాటమే ||తార||"]},
       {"type": "charanam", "lines": ["బంగారమును సాంబ్రాణియు", "బోళంబును తెచ్చాములే", "ఆ యింటిలో మా కంటితో", "నిను కనులారా గాంచాములే (2)", "మా ఇమ్మానుయేలువు నీవేనని", "నిను మనసారా కొలిచాములే", "మా యూదుల రాజువు నీవేనని", "నిను ఘనపరచి పొగిడాములే ||తార||"]}
     ]
   },
-  {"id": 8, "title": "Sudhamadhura Kiranala", "youtubeUrl": "https://www.youtube.com/watch?v=ZRVkPHPqmlM", "lyricsSource": "https://www.youtube.com/watch?v=UCeh_sZvubQ",
+  {"id": 8, "title": "Sudhamadhura Kiranala", "titleTelugu": "సుధా మధుర కిరణాల అరుణోదయం", "youtubeUrl": "https://www.youtube.com/watch?v=ZRVkPHPqmlM", "lyricsSource": "https://www.youtube.com/watch?v=UCeh_sZvubQ",
     "lyrics": [
       {"type": "pallavi", "lines": ["సుధా మధుర కిరణాల అరుణోదయం", "కరుణామయుని శరణం అరుణోదయం (2)", "తెర మరుగు హృదయాలు వెలుగైనవి", "మరణాల చెరసాల మరుగైనది (2) ||సుధా||"]},
       {"type": "charanam", "lines": ["దివి రాజుగా భువికి దిగినాడని – రవి రాజుగా ఇలను మిగిలాడని (2)", "నవలోక గగనాలు పిలిచాడని – పరలోక భవనాలు తెరిచాడని (2)", "ఆరని జీవన జ్యోతిగ వెలిగే తారొకటొచ్చింది", "పాడే పాటల పశువులశాలను ఊయల చేసింది (2)", "నిను పావగా – నిరుపేదగా – జన్మించగా – ఇల పండుగ (2) ||సుధా||"]},
       {"type": "charanam", "lines": ["లోకాలలో పాప శోకాలలో – ఏకాకిలా బ్రతుకు అవివేకులు (2)", "క్షమ హృదయ సహనాలు సమపాలుగా – ప్రేమానురాగాలు స్థిర ఆస్తిగా (2)", "నమ్మిన వారిని రమ్మని పిలిచే రక్షకుడా యేసే", "నిత్య సుఖాల జీవజలాల పెన్నిధి ఆ ప్రభువే (2)", "ఆ జన్మమే – ఒక మర్మము – ఆ బంధమే – అనుబంధము (2) ||సుధా||"]}
     ]
   },
-  {"id": 9, "title": "Bethlehemulo Sandhadi Pasula Pakalo Sandhadi", "youtubeUrl": "https://www.youtube.com/watch?v=fmIzr1KVq3w", "lyricsSource": "https://www.youtube.com/watch?v=fmIzr1KVq3w",
+  {"id": 9, "title": "Bethlehemulo Sandhadi Pasula Pakalo Sandhadi", "titleTelugu": "బెత్లెహేములో సందడి పశుల పాకలో సందడి", "youtubeUrl": "https://www.youtube.com/watch?v=fmIzr1KVq3w", "lyricsSource": "https://www.youtube.com/watch?v=fmIzr1KVq3w",
     "lyrics": [
       {"type": "pallavi", "lines": ["బెత్లెహేములో సందడి", "పశుల పాకలో సందడి", "శ్రీ యేసు పుట్టాడని", "మహారాజు పుట్టాడని (2) ||బెత్లెహేములో||"]},
       {"type": "charanam", "lines": ["ఆకాశములో సందడి", "చుక్కలలో సందడి (2)", "వెలుగులతో సందడి", "మిల మిల మెరిసే సందడి (2) ||బెత్లెహేములో||"]},
@@ -47,7 +67,7 @@
       {"type": "charanam", "lines": ["దావీదు పురములో సందడి", "రక్షకుని వార్తతో సందడి (2)", "జ్ఞానుల రాకతో సందడి", "లోకమంతా సందడి (2) ||బెత్లెహేములో||"]}
     ]
   },
-  {"id": 10, "title": "Illalona Panduganta Kallalona Kanthulanta", "youtubeUrl": "https://www.youtube.com/watch?v=L44SgdpWrfE", "lyricsSource": "https://www.youtube.com/watch?v=j60FoVlGs-o",
+  {"id": 10, "title": "Illalona Panduganta Kallalona Kanthulanta", "titleTelugu": "ఇళ్లలోన పండుగంట కళ్ళలోన కాంతులంట", "youtubeUrl": "https://www.youtube.com/watch?v=L44SgdpWrfE", "lyricsSource": "https://www.youtube.com/watch?v=j60FoVlGs-o",
     "lyrics": [
       {"type": "pallavi", "lines": ["ఇళ్లలోన పండుగంట కళ్ళలోన కాంతులంట", "ఎందుకో ఎందుకే కోయిలా", "చెప్పవే చెప్పవే కోయిలా", "మల్లెపూల మంచు జల్లు మందిరాన కురిసె నేడు", "ఎందుకో ఎందుకే కోయిలా", "చెప్పవే చెప్పవే కోయిలా"]},
       {"type": "charanam", "lines": ["ఆ… అర్దరాత్రి కాలమందు వెన్నెల… ఆహా", "ఆశ్చర్యకరుడంట వెన్నెల… ఆహా (2)", "జన్మించినాడంట వెన్నెలా", "ఈ అవనిలోనంట వెన్నెలా (2) ||ఇళ్లలోన||"]},
@@ -55,7 +75,7 @@
       {"type": "charanam", "lines": ["ఆహ… తార చూపు దారిలోనే వచ్చినారు ఎవ్వరే కోయిలా", "చెప్పవే చెప్పవే కోయిలా (2)", "ఆ తూర్పు దేశ జ్ఞానులమ్మ వెన్నెల… ఆహా", "దర్శింప వచ్చినారు వెన్నెల… ఆహా (2)", "బంగారు సాంబ్రాణి బోళం", "తెచ్చినారు ఇచ్చినారు వెన్నెలా (2) ||ఇళ్లలోన||"]}
     ]
   },
-  {"id": 11, "title": "Rajulaku Raju Puttannaya", "youtubeUrl": "https://www.youtube.com/watch?v=R5K8REb_1R4", "lyricsSource": "https://christianslavetelugu.com/lyrics/rajulaku-raju-puttenannayya/",
+  {"id": 11, "title": "Rajulaku Raju Puttannaya", "titleTelugu": "రాజులకు రాజు పుట్టేనయ్య", "youtubeUrl": "https://www.youtube.com/watch?v=R5K8REb_1R4", "lyricsSource": "https://christianslavetelugu.com/lyrics/rajulaku-raju-puttenannayya/",
     "lyrics": [
       {"type": "pallavi", "lines": ["రాజులకు రాజు పుట్టేనయ్య – 2", "రారే చూడ మనమేగుదామన్నయ్య – 2"]},
       {"type": "charanam", "lines": ["యుదాయనే దేశమందన్నయ్య – 2", "యూదులకు గొప్ప రాజు పుట్టేనయ్య – 2"]},
@@ -65,8 +85,14 @@
       {"type": "charanam", "lines": ["ఆడుదాము పాడుదామన్నయ్య – 2", "వేడుకతో మనమేగుదామన్నయ్య – 2"]}
     ]
   },
-  {"id": 12, "title": "Srimanthudu Sriyesudu Pasula Shalalo Janminchenu", "youtubeUrl": "", "lyrics": []},
-  {"id": 13, "title": "Shri Yesundu Janminchey Reyilo", "youtubeUrl": "https://www.youtube.com/watch?v=b3P6K04oZyU", "lyricsSource": "https://www.youtube.com/watch?v=ADpbgEGCceM",
+  {"id": 12, "title": "Srimanthudu Sriyesudu Pasula Shalalo Janminchenu", "titleTelugu": "శ్రీమంతుడు శ్రీ యేసుడు పశువుల పాకలో జన్మించాడు", "youtubeUrl": "", "lyricsCredit": "Lyrics as sung by our carol team",
+    "lyrics": [
+      {"type": "pallavi", "lines": ["శ్రీమంతుడు శ్రీ యేసుడు పశువుల పాకలో జన్మించాడు", "ఈ లోకాన్ని ప్రేమించే ప్రేమమయుడు పుట్టాడు", "సంతోషమే హ్యాపీ క్రిస్మస్ (క్రిస్మస్)", "ఆనందమే మేరీ క్రిస్మస్ మనకు"]},
+      {"type": "charanam", "lines": ["పరలోక దూతాలు కూడి యేసు రాజుని చూచి", "సంతోషముతో ఆనందముతో పాటలు పాడారు", "రక్షకుండు పుట్టాడంటూ ఆరాధించారు", "సంతోషమే హ్యాపీ క్రిస్మస్ (క్రిస్మస్)", "ఆనందమే మేరీ క్రిస్మస్ మనకు"]},
+      {"type": "charanam", "lines": ["గొల్లెలు జ్ఞానులు చేరి యేసు రాజుని చూచి", "సంతోషముతో ఉత్సాహముతో గంతులు వేశారు", "బంగారు సాంబ్రాణి బోలములు కానుకలు ఇచ్చారు", "సంతోషమే హ్యాపీ క్రిస్మస్ (క్రిస్మస్)", "ఆనందమే మేరీ క్రిస్మస్ మనకు"]}
+    ]
+  },
+  {"id": 13, "title": "Shri Yesundu Janminchey Reyilo", "titleTelugu": "శ్రీ యేసుండు జన్మించె రేయిలో", "youtubeUrl": "https://www.youtube.com/watch?v=b3P6K04oZyU", "lyricsSource": "https://www.youtube.com/watch?v=ADpbgEGCceM",
     "lyrics": [
       {"type": "pallavi", "lines": ["శ్రీ యేసుండు జన్మించె రేయిలో (2)", "నేడు పాయక బెత్లెహేము ఊరిలో (2) ||శ్రీ యేసుండు||"]},
       {"type": "charanam", "lines": ["ఆ కన్నియ మరియమ్మ గర్భమందున (2)", "ఇమ్మానుయేలనెడి నామమందున (2) ||శ్రీ యేసుండు||"]},
@@ -78,8 +104,14 @@
       {"type": "charanam", "lines": ["అక్షయుండగు యేసు పుట్టెను (2)", "మనకు రక్షణంబు సిద్ధపరచెను (2) ||శ్రీ యేసుండు||"]}
     ]
   },
-  {"id": 14, "title": "Bethlehemulo Pasula Pakalo Kristu Puttenandi", "youtubeUrl": "", "lyrics": []},
-  {"id": 15, "title": "Velugunu Ichey Yesu Janminchey", "youtubeUrl": "https://www.youtube.com/watch?v=VGzJfoBJrzw", "lyricsSource": "https://www.youtube.com/watch?v=VGzJfoBJrzw",
+  {"id": 14, "title": "Bethlehemulo Pasula Pakalo Kristu Puttenandi", "titleTelugu": "బెత్లెహేములో పశులపాకలో క్రీస్తు పుట్టేనండి", "youtubeUrl": "", "lyricsCredit": "Lyrics as sung by our carol team",
+    "lyrics": [
+      {"type": "pallavi", "lines": ["బెత్లెహేములో పశులపాకలో క్రీస్తు పుట్టేనండి (2)", "గొల్లలు జ్ఞానులు పిల్లలు పెద్దలు అతని చూడరండి (2)"]},
+      {"type": "anu-pallavi", "lines": ["ఆ మనకు క్రీస్తు పుట్టేనండి రాజుల రాజు పుట్టేనంది", "ఆ నేడే క్రీస్తు పుట్టేనండి రాజుల రాజు పుట్టేనండి"]},
+      {"type": "charanam", "lines": ["నేనే మార్గం నేనే సత్యం నేనే జీవమని తానే చాటి చెప్పేనండి (2)", "ఆ సత్య వాక్కుతోనే తనను ఆరాధించండి (2)"]}
+    ]
+  },
+  {"id": 15, "title": "Velugunu Ichey Yesu Janminchey", "titleTelugu": "వెలుగును ఇచ్చే యేసు జన్మించే", "youtubeUrl": "https://www.youtube.com/watch?v=VGzJfoBJrzw", "lyricsSource": "https://www.youtube.com/watch?v=VGzJfoBJrzw",
     "lyrics": [
       {"type": "pallavi", "lines": ["వెలుగును ఇచ్చే యేసు జన్మించే", "ప్రేమను పంచే క్రీస్తు ఉదయించే (2)", "సంబరాలు చేసుకుందాం", "ఊరు వాడా ఈ వార్త చెబుదాం (2) ||వెలుగును||"]},
       {"type": "charanam", "lines": ["ఇహ బాధల నుండి విడిపించ వచ్చెను", "పర భాగ్యమునిచ్చి పాలింప వచ్చెను (2)", "తన జీవమునిచ్చి జీవింప చేయ వచ్చెను", "తన శక్తిని ఇచ్చి నడిపింప వచ్చెను (2) ||సంబరాలు||"]},
@@ -87,7 +119,7 @@
       {"type": "charanam", "lines": ["పాపమునుండి నిన్ను కాపాడగ వచ్చెను", "ఘోర పాపినైనా క్షమియింప వచ్చెను (2)", "నరకం నుండి నిన్ను తప్పించ వచ్చెను", "పరలోకం ఇచ్చి రక్షింప వచ్చెను (2) ||సంబరాలు||"]}
     ]
   },
-  {"id": 16, "title": "Bethlehemulonanta Sandhadi", "youtubeUrl": "https://www.youtube.com/watch?v=DGWZEfHrD78", "lyricsSource": "https://www.youtube.com/watch?v=DGWZEfHrD78",
+  {"id": 16, "title": "Bethlehemulonanta Sandhadi", "titleTelugu": "బెత్లహేములోనంటా సందడి", "youtubeUrl": "https://www.youtube.com/watch?v=DGWZEfHrD78", "lyricsSource": "https://www.youtube.com/watch?v=DGWZEfHrD78",
     "lyrics": [
       {"type": "pallavi", "lines": ["బెత్లహేములోనంటా – సందడి", "పశువుల పాకలో – సందడి", "దూతలు వచ్చెనంటా – సందడి", "పాటలు పాడేనంటా – సందడి (2)", "రారాజు పుట్టెనని – సందడి", "మా రాజు పుట్టెనని – సందడి (2)", "చేసారంట సందడే సందడి", "చేయబోదాము సందడే సందడి (2)"]},
       {"type": "chorus", "lines": ["హ్యాప్పీ హ్యాప్పీ..", "హ్యాప్పీ హ్యాప్పీ క్రిస్మస్ క్రిస్మస్", "విష్ యు ఎ హ్యాప్పీ క్రిస్మస్", "మెర్రీ మెర్రీ క్రిస్మస్ క్రిస్మస్", "విష్ యు ఎ మెర్రీ క్రిస్మస్"]},
@@ -97,7 +129,7 @@
       {"type": "charanam", "lines": ["తారను చూచుకుంటూ – సందడి", "జ్ఞానులు వచ్చారంటా – సందడి", "పెట్టెలు తెచ్చారంటా – సందడి", "కానుకలిచ్చారంటా – సందడి (2)", "రారాజు పుట్టెనని – సందడి", "మా రాజు పుట్టెనని – సందడి (2)", "చేసారంట సందడే సందడి", "చేయబోదాము సందడే సందడి (2)"]}
     ]
   },
-  {"id": 17, "title": "Baludu Kadhammo Balavanthudu Yesu", "youtubeUrl": "https://www.youtube.com/watch?v=j73w2LdmUaw", "lyricsSource": "https://www.youtube.com/watch?v=j73w2LdmUaw",
+  {"id": 17, "title": "Baludu Kadhammo Balavanthudu Yesu", "titleTelugu": "బాలుడు కాదమ్మో బలవంతుడు యేసు", "youtubeUrl": "https://www.youtube.com/watch?v=j73w2LdmUaw", "lyricsSource": "https://www.youtube.com/watch?v=j73w2LdmUaw",
     "lyrics": [
       {"type": "pallavi", "lines": ["బాలుడు కాదమ్మో బలవంతుడు యేసు", "పసివాడు కాదమ్మో పరమాత్ముడు క్రీస్తు (2)", "పరమును విడచి పాకలో పుట్టిన", "పాపుల రక్షకుడు మన యేసయ్యా (2) (బాలుడు)"]},
       {"type": "charanam", "lines": ["కన్య మరియ గర్భమందు బెత్లహేము పురమునందు", "ఆ పశుశాలలోన పుట్టినాడమ్మా", "ఆ వార్త తెలియగానే గొర్రెలను విడచి", "పరుగు పరుగున పాకను చేరామే (2)", "మనసారా మ్రొక్కినాము మది నిండా కొలచినాము (2)", "మా మంచి కాపరని సంతోషించామే", "సందడి సందడి సందడి సందడి సందడి చేసామే (4) ||బాలుడు||"]},

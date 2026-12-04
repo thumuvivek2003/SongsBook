@@ -25,7 +25,10 @@ export default function SongPicker({ songs, selectedIds, onChange, presets }) {
             <label className={cx('song-picker__item', selectedIds.has(song.id) && 'is-selected')}>
               <input type="checkbox" checked={selectedIds.has(song.id)} onChange={() => toggle(song.id)} />
               <span className="song-picker__num">{song.number}</span>
-              <span className="song-picker__title">{song.title}</span>
+              <span className="song-picker__title">
+                <span lang="te">{song.titleTelugu}</span>
+                <small>{song.title}</small>
+              </span>
               {!song.hasLyrics && <span className="song-picker__tag">no lyrics yet</span>}
             </label>
           </li>

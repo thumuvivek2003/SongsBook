@@ -1,7 +1,6 @@
 /*
- * The song page is laid out by the shell so the persistent player can slot in
- * between the app bar and the lyrics without ever moving in the DOM.
- * Phones: one column (app bar → video → lyrics). Desktop: sidebar + content grid.
+ * Phones: one column (app bar → lyrics). Desktop: sidebar + content grid.
+ * The video never sits in this layout — it floats in the bottom player.
  */
 .shell__main--song {
   display: flex;
@@ -39,13 +38,30 @@
 }
 
 .song-appbar__title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  min-width: 0;
   font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.25;
+}
+
+/* Telugu title first; the English spelling sits small underneath. */
+.song-appbar__te,
+.song-appbar__en {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-appbar__te {
+  font-family: var(--font-telugu);
+  line-height: 1.5;
+}
+
+.song-appbar__en {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-muted);
 }
 
 .song-appbar__num {
@@ -54,79 +70,6 @@
 
 .song-appbar__actions {
   display: flex;
-}
-
-/* ---------- Video slot placeholder ---------- */
-.video-poster {
-  order: 2;
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  background: #000;
-  color: #fff;
-}
-
-.video-poster__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.82;
-  transition:
-    opacity 0.3s var(--ease),
-    transform 0.4s var(--ease);
-}
-
-.video-poster:hover .video-poster__image {
-  opacity: 1;
-  transform: scale(1.03);
-}
-
-.video-poster__play {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  margin: auto;
-  padding-left: 5px; /* optically centre the triangle */
-  border-radius: 50%;
-  background: linear-gradient(180deg, var(--red-400), var(--red-700));
-  font-size: 1.7rem;
-  box-shadow:
-    0 0 0 6px rgb(255 255 255 / 0.2),
-    0 0 36px rgb(217 31 45 / 0.75);
-}
-
-.video-poster__hint {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 28px 16px 12px;
-  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
-  font-weight: 600;
-  text-align: center;
-}
-
-.video-poster--empty {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 10px;
-  aspect-ratio: auto;
-  padding: 22px 20px;
-  background: linear-gradient(160deg, var(--night-800), var(--night-950));
-  border-bottom: 1px solid var(--line);
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.video-poster__logo {
-  font-size: 2.2rem;
-  color: var(--red-400);
 }
 
 /* ---------- Body ---------- */
@@ -278,6 +221,8 @@
 
 .song-pager__title {
   display: block;
+  font-family: var(--font-telugu);
+  line-height: 1.5;
   overflow: hidden;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -289,7 +234,7 @@
   .shell__main--song {
     display: grid;
     grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto 1fr;
     align-items: start;
     gap: 16px 28px;
     width: min(100%, 1480px);
@@ -346,26 +291,16 @@
   }
 
   .song-appbar__title {
-    font-size: 1.7rem;
+    font-size: 1.6rem;
   }
 
-  .video-poster {
-    grid-column: 2;
-    grid-row: 2;
-    justify-self: center;
-    max-width: 920px;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--glow);
-  }
-
-  .video-poster--empty {
-    max-width: none;
-    border: 0;
+  .song-appbar__en {
+    font-size: 0.95rem;
   }
 
   .song-body {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 2;
     padding: 0;
   }
 

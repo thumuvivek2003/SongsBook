@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { LuExternalLink, LuMusic, LuTriangleAlert } from 'react-icons/lu';
+import { LuExternalLink, LuMusic, LuTriangleAlert, LuUsers } from 'react-icons/lu';
 import { fontStack, getFont } from '../../config/fonts';
 import { TEXT_SCALES } from '../../config/textScale';
 import { cx } from '../../utils/cx';
@@ -58,6 +58,12 @@ export default function LyricsPanel({ song, scaleIndex, fontId, theme = 'light' 
         <p className="lyrics__note" lang="en">
           <LuTriangleAlert aria-hidden="true" />
           Sample words only — the real lyrics for this song still need to be added.
+        </p>
+      )}
+      {song.lyricsCredit && (
+        <p className="lyrics__note" lang="en">
+          <LuUsers aria-hidden="true" />
+          {song.lyricsCredit}
         </p>
       )}
       {song.lyricsSource && (

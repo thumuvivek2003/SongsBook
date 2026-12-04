@@ -8,9 +8,10 @@ import { extractYouTubeId } from '../utils/youtube';
 export function toSearchKey(text) {
   return text
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, '')
+    .normalize('NFC')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '') // \p{M} keeps Telugu vowel signs, which are not "letters"
     .replace(/h/g, '')
-    .replace(/(.)\1+/g, '$1');
+    .replace(/([a-z0-9])\1+/g, '$1');
 }
 
 /** Songs enriched with the derived fields the UI needs. `songs.json` stays the single source of truth. */
@@ -22,7 +23,8 @@ export const songs = Object.freeze(
       number,
       youtubeId: extractYouTubeId(song.youtubeUrl),
       hasLyrics: song.lyrics.length > 0,
-      searchKey: toSearchKey(`${number} ${song.title}`),
+      // Findable by number, English spelling, Telugu title, or the opening words of the song.
+      searchKey: toSearchKey(`${number} ${song.title} ${song.titleTelugu} ${song.lyrics[0]?.lines.join(' ') ?? ''}`),
     });
   }),
 );
